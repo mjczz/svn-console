@@ -25,9 +25,13 @@ with sync_playwright() as p:
     page.locator('[data-action="xlsx-detail"]').first.click()
     page.locator('.workbook-grid').wait_for(timeout=120000)
     assert not page.locator('#xlsx-content .form-error').count()
-    expect(page.locator('.workbook-grid thead tr').first.get_by_role('columnheader', name='A', exact=True)).to_be_visible()
     page.locator('.workbook-changed .workbook-cell').first.click()
     expect(page.locator('#workbook-value')).to_contain_text('修改前：')
+    first_column = page.get_by_role('button', name='首列', exact=True)
+    if not first_column.evaluate('(button) => button.disabled'):
+        first_column.click()
+        page.locator('.workbook-grid').wait_for(timeout=120000)
+    expect(page.locator('.workbook-grid thead tr').first.get_by_role('columnheader', name='A', exact=True)).to_be_visible()
     page.screenshot(path='/tmp/svn-console-xlsx-grid.png')
     page.get_by_role('button', name='修改前', exact=True).click()
     assert page.locator('.grid-new').count() == 0

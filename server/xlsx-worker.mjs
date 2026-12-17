@@ -4,7 +4,7 @@ import path from 'node:path';
 import { unzipSync } from 'fflate';
 
 const MAX_CELLS = 250000, MAX_CHANGES = 10000, MAX_VALUE = 2000;
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', parseTagValue: false, processEntities: true, removeNSPrefix: true });
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', parseTagValue: false, processEntities: true, htmlEntities: true, removeNSPrefix: true });
 const array = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const text = value => typeof value === 'object' ? value?.['#text'] || '' : String(value ?? '');
 function richText(value) {
