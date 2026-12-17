@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>SVN Console · 仓库工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/workbook.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#branches" aria-label="SVN Console 首页"><span class="brand-mark" aria-hidden="true">S<span>V</span>N</span><span class="brand-caption">CONSOLE</span></a>
+      <nav class="nav-list" aria-label="工作台">
+        <a class="nav-item" href="#branches" data-nav="branches"><span class="nav-icon" aria-hidden="true">⑂</span><span>分支</span></a>
+        <a class="nav-item" href="#workspace" data-nav="workspace"><span class="nav-icon" aria-hidden="true">▤</span><span>工作区</span></a>
+        <a class="nav-item" href="#logs" data-nav="logs"><span class="nav-icon" aria-hidden="true">≡</span><span>提交日志</span></a>
+        <a class="nav-item" href="#history" data-nav="history"><span class="nav-icon" aria-hidden="true">↶</span><span>操作记录</span></a>
+      </nav>
+      <div class="sidebar-foot"><span class="local-dot" aria-hidden="true"></span><span>本机工作台</span><span class="sidebar-foot-note">SUBVERSION</span></div>
+    </aside>
+    <div class="workspace-shell">
+      <header class="topbar">
+        <div class="workspace-heading"><label class="eyebrow" for="project-select">管理项目</label><select id="project-select" aria-label="选择管理项目" disabled><option>正在发现工作副本…</option></select><strong id="workspace-name">正在连接…</strong><span id="workspace-path" class="workspace-path mono">读取本机 SVN 信息</span></div>
+        <div class="topbar-actions"><span id="connection-state" class="connection-state" role="status">连接中</span><button id="refresh" class="button button-secondary" type="button"><span aria-hidden="true">↻</span> 刷新</button></div>
+      </header>
+      <div id="notice" class="notice-host" aria-live="polite" aria-atomic="true"></div>
+      <main id="main" tabindex="-1"></main>
+      <footer class="app-footer"><span>SVN Console <span class="footer-separator">/</span> 真实仓库，明确操作</span><span id="refresh-time">仅手动刷新 · 不自动扫描工作副本</span></footer>
+    </div>
+  </div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <noscript><div class="noscript">请启用 JavaScript，以连接本机 SVN 服务。此界面不提供演示数据。</div></noscript>
+</body>
+</html>

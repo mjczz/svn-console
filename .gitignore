@@ -1,0 +1,21 @@
+node_modules/
+*.log
+.DS_Store
+
+# Local editor settings
+.idea/
+.vscode/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Test output and caches
+__pycache__/
+*.py[cod]
+coverage/
+playwright-report/
+test-results/
